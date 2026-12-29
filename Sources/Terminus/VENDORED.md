@@ -1,7 +1,12 @@
 # Vendored Terminus
 
 - Upstream: <https://github.com/Revealer-team/Terminus>
-- Commit: `ab98ffe002422df52f26d3480f6e839ac982f51f` (main, 2026-12-28)
+- Commit: `b13ceb9300d336c7758c9d3368265a59d7bbccf7` (main)
+- `sources/kaslr/kaslr_slide.c` includes upstream commit
+  `413245efd3ffce3d4d91f711784503b4417673a4` ("Bound KASLR memory pressure
+  dynamically"): cap the held memory at 5 GiB and release up to 256 MiB per
+  pass when available memory falls under pressure. This matches the upstream
+  file at `b13ceb9` byte for byte.
 - License: GNU GPL v3 (see `LICENSE.txt`)
 
 The upstream kernel engine is vendored unchanged:

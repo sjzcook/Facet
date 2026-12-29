@@ -10,7 +10,7 @@ Facet incorporates ideas, protocols, or code adapted from the following open-sou
   - https://github.com/LinkPass888/AirBeep
 - **Nugget / GoldenNugget** — `leminlimez` / `GoldensHQ`, status bar override structure and preference key references.
   - https://github.com/leminlimez/Nugget
-- **Terminus** — `Revealer-team` (0xjohnny, ecc521, forcequit, htrowii, weezerOSINT), vendored at commit `ab98ffe002422df52f26d3480f6e839ac982f51f`, licensed under **GPL-3.0**.
+- **Terminus** — `Revealer-team` (0xjohnny, ecc521, forcequit, htrowii, weezerOSINT), vendored at commit `b13ceb9300d336c7758c9d3368265a59d7bbccf7` (KASLR memory-pressure fix `413245efd3ffce3d4d91f711784503b4417673a4`), licensed under **GPL-3.0**.
   - https://github.com/Revealer-team/Terminus
   - Bundled dependencies: **libgrabkernel2** by Alfie CG (MIT), **partial** by dhinakg (MIT).
   - The vendored copy and its local changes are documented in [`Sources/Terminus/VENDORED.md`](Sources/Terminus/VENDORED.md).
