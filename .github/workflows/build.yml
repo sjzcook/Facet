@@ -14,10 +14,12 @@ on:
         type: string
         default: main
       runner:
-        description: Runner image (Xcode 27 SDK required; xcode-27-xlarge is a paid larger runner)
+        description: Runner image (macos-26-intel / macos-26 ship Xcode 26.6; xcode-27 images may queue)
         type: choice
-        default: xcode-27
+        default: macos-26-intel
         options:
+          - macos-26-intel
+          - macos-26
           - xcode-27
           - xcode-27-xlarge
 
@@ -30,10 +32,11 @@ concurrency:
 
 jobs:
   build:
-    # Terminus asserts the 24B156 HOST_VM_INFO64 layout, which requires the
-    # Xcode 27 SDK. The macos-26 / macos-26-intel images ship Xcode 26.6 and
-    # fail those compile-time checks.
-    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    # Terminus defines the 24B156 HOST_VM_INFO64 payload (0x1a0 bytes) locally
+    # in Sources/Terminus/sources/krw/krw_host_vm_info.h, so it no longer needs
+    # the Xcode 27 SDK headers. The macos-26 / macos-26-intel images ship
+    # Xcode 26.6 (iPhoneOS 26.5 SDK) and build the same arm64 IPA.
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 30
     env:
       REF: ${{ github.event.release.tag_name || inputs.ref || github.ref }}

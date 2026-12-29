@@ -31,6 +31,19 @@ operation-callback API in `duo_milestone.h/.m`
 SpringBoard actions inside the same verified socket-only Duo session without
 altering the upstream carrier, KASLR or restore logic.
 
+`sources/krw/krw_host_vm_info.h` carries a local SDK-compatibility change:
+the 24B156 `HOST_VM_INFO64` payload is defined as 0x68 words / 0x1a0 bytes
+instead of using the build SDK's `vm_statistics64_data_t` /
+`HOST_VM_INFO64_COUNT`. Xcode 27's iPhoneOS 27 SDK declares the 0x1a0-byte
+layout; Xcode 26.6's iPhoneOS 26.5 SDK still declares the older 0xf8-byte /
+0x3e-word rev3 layout, which stopped the IPA build at compile-time asserts and
+would have truncated the relay snapshot. `host_statistics64` takes the
+destination and word count from the caller and the running kernel fills its own
+layout, so the buffer follows the target kernel ABI independently of the build
+SDK. `krw_ane_read.m` and `krw_bulk.m` now use this definition; carrier,
+layout, KASLR and restore logic are unchanged, and Xcode 27 builds produce the
+same 0x1a0-byte buffer as before.
+
 `sources/krw/krw_socket.m` / `krw_internal.h` also carry a local socket
 carrier safety change: the fake receive queue is now armed only for the
 duration of a public read/write operation and parked (original six queue
