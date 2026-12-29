@@ -14,11 +14,10 @@ on:
         type: string
         default: main
       runner:
-        description: Runner image (macos-26 is the stable fallback when xcode-27 is queued)
+        description: Runner image (Xcode 27 SDK required; xcode-27-xlarge is a paid larger runner)
         type: choice
-        default: macos-26
+        default: xcode-27
         options:
-          - macos-26
           - xcode-27
           - xcode-27-xlarge
 
@@ -31,7 +30,10 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    # Terminus asserts the 24B156 HOST_VM_INFO64 layout, which requires the
+    # Xcode 27 SDK. The macos-26 / macos-26-intel images ship Xcode 26.6 and
+    # fail those compile-time checks.
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 30
     env:
       REF: ${{ github.event.release.tag_name || inputs.ref || github.ref }}
