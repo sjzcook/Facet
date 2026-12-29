@@ -47,7 +47,29 @@ jobs:
         run: xcodebuild -version
 
       - name: Install ldid
-        run: brew install ldid
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            x86_64)
+              asset=ldid_macosx_x86_64
+              sha=d15baf446b7908b202210f3d852e8ba794c6fba4d7f83fe55f9db89b2a2ff9f6
+              ;;
+            arm64)
+              asset=ldid_macosx_arm64
+              sha=99b8c3052c188184e259b9c512f8ceb7c40ca89e44c99bb96b38c4bd635ff4df
+              ;;
+            *)
+              echo "unsupported runner architecture: $(uname -m)" >&2
+              exit 1
+              ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 \
+            "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/$asset" \
+            -o "$RUNNER_TEMP/bin/ldid"
+          echo "$sha  $RUNNER_TEMP/bin/ldid" | shasum -a 256 -c -
+          chmod +x "$RUNNER_TEMP/bin/ldid"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Run isolated regression checks
         run: |
